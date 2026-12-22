@@ -26,7 +26,7 @@ A deliberately small workspace — a private logic crate, a public amalgam crate
 | Toolchain | pinned `1.98.1` in `rust-toolchain.toml`; the fleet channel, so cache keys match sister repos |
 | Dependencies | canonical `[profile.dev.package."*"]` / `[profile.test.package."*"]` block (`RUST-035`) |
 | Lint | declared once in `Cargo.toml` `[workspace.metadata.soldr.lint]`, run as `soldr lint rust --check` (`RUST-034`) |
-| Tests | `soldr ci-test` — the prescribed validation DAG |
+| Tests | `soldr cargo test --workspace`; `soldr ci-test` once Dylint libraries are declared |
 | CI | one `ci.yml` entrypoint: install-nothing precheck → Dell-first lint + test jobs |
 | Linking | opt-in `mold` config in `.cargo/config.toml` (~5–10× faster linking when enabled) |
 
@@ -53,7 +53,7 @@ uv tool install --upgrade soldr
 soldr cargo build
 soldr cargo test --workspace
 soldr cargo run -p demo -- ada grace        # Hello, ada! / Hello, grace!
-soldr ci-test                         # the CI validation DAG, locally
+soldr cargo test --workspace          # tests, through the same front door
 soldr lint rust --check               # fmt + clippy, every declared target
 
 # 3. Look at the cache
@@ -107,7 +107,7 @@ flowchart TB
     dell --> pre["precheck<br/>python3 ci/check_manifest.py<br/><i>installs nothing</i>"]
     hosted --> pre
     pre -->|"✅ manifests agree"| lint["lint<br/>soldr lint rust --check"]
-    pre -->|"✅ manifests agree"| test["test<br/>soldr ci-test"]
+    pre -->|"✅ manifests agree"| test["test<br/>soldr cargo test"]
     lint --> ok(["CI OK"])
     test --> ok
     pre -->|"❌ 5 s"| stop(["fail fast<br/>no compile spent"])
@@ -126,7 +126,7 @@ The rules this follows, straight from [`forge-ci/ci.yml`](https://github.com/for
 1. Copy `rust-toolchain.toml`, `clippy.toml`, the `[profile.*.package."*"]` block, `[workspace.lints.clippy]`, and `[workspace.metadata.soldr]` from `Cargo.toml`.
 2. Copy `ci/check_manifest.py` and the `.github/workflows/ci.yml` wiring (pin `pool-select` and `actions/checkout` to 40-hex SHAs).
 3. Optionally adopt the full [`ci.toml`](https://github.com/forge-ci/ci.yml/blob/main/docs/ci-toml.md) schema-3 contract and `ci_lint` precheck — see the reference template.
-4. `soldr cargo test`, `soldr lint rust --check`, `soldr ci-test`. Push.
+4. `soldr cargo test`, `soldr lint rust --check`. Push.
 
 > **Want the full picture, including the Python+Rust amalgam, `ci.toml`, merge queue and cache lineage?** Read the step-by-step guide: **[soldr-rust-playbook](https://github.com/sumnermichaelsmith/soldr-rust-playbook)**. Its canonical full-size example is **[zackees/template-python-rust-cmd](https://github.com/zackees/template-python-rust-cmd)**.
 
