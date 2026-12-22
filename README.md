@@ -10,7 +10,7 @@
 [![rust](https://img.shields.io/badge/rust-1.98.1-dea584?style=flat-square)](rust-toolchain.toml)
 [![license](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](LICENSE)
 
-[**Quickstart**](#quickstart) · [**How it is wired**](#how-it-is-wired) · [**The CI gate**](#the-ci-gate) · [**Copy this into your repo**](#copy-this-into-your-repo) · [**Read the playbook**](https://github.com/sunnermichaelsmith/soldr-rust-playbook)
+[**Quickstart**](#quickstart) · [**How it is wired**](#how-it-is-wired) · [**The CI gate**](#the-ci-gate) · [**Copy this into your repo**](#copy-this-into-your-repo) · [**Read the playbook**](https://github.com/sumnermichaelsmith/soldr-rust-playbook)
 
 </div>
 
@@ -128,7 +128,7 @@ The rules this follows, straight from [`forge-ci/ci.yml`](https://github.com/for
 3. Optionally adopt the full [`ci.toml`](https://github.com/forge-ci/ci.yml/blob/main/docs/ci-toml.md) schema-3 contract and `ci_lint` precheck — see the reference template.
 4. `soldr cargo test`, `soldr lint rust --check`, `soldr ci-test`. Push.
 
-> **Want the full picture, including the Python+Rust amalgam, `ci.toml`, merge queue and cache lineage?** Read the step-by-step guide: **[soldr-rust-playbook](https://github.com/sunnermichaelsmith/soldr-rust-playbook)**. Its canonical full-size example is **[zackees/template-python-rust-cmd](https://github.com/zackees/template-python-rust-cmd)**.
+> **Want the full picture, including the Python+Rust amalgam, `ci.toml`, merge queue and cache lineage?** Read the step-by-step guide: **[soldr-rust-playbook](https://github.com/sumnermichaelsmith/soldr-rust-playbook)**. Its canonical full-size example is **[zackees/template-python-rust-cmd](https://github.com/zackees/template-python-rust-cmd)**.
 
 <div align="center">
 

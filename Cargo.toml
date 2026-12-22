@@ -7,7 +7,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.98.1"
 license = "MIT"
-repository = "https://github.com/sunnermichaelsmith/soldr-rust-demo"
+repository = "https://github.com/sumnermichaelsmith/soldr-rust-demo"
 
 # Third-party dependencies live here so every member resolves the exact same
 # versions. Keep this list identical to sister repositories when you can: the
