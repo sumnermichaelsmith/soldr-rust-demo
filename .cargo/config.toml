@@ -1,0 +1,17 @@
+# soldr caches rustc invocations; it does not cache the linker. When a build
+# links many binaries, switch Linux to mold (~5–10× faster linking). CI installs
+# mold before any cargo step:
+#
+#   - name: Install mold linker
+#     run: sudo apt-get update && sudo apt-get install -y --no-install-recommends mold
+#
+# Uncomment the block below once mold and clang are available on every machine
+# that builds this repo. macOS ld64 and MSVC are already fast; leave them alone.
+#
+# [target.x86_64-unknown-linux-gnu]
+# linker = "clang"
+# rustflags = ["-C", "link-arg=-fuse-ld=mold"]
+#
+# [target.aarch64-unknown-linux-gnu]
+# linker = "clang"
+# rustflags = ["-C", "link-arg=-fuse-ld=mold"]

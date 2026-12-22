@@ -1,0 +1,63 @@
+[workspace]
+resolver = "3"
+members = ["crates/demo", "crates/demo-core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98.1"
+license = "MIT"
+repository = "https://github.com/sunnermichaelsmith/soldr-rust-demo"
+
+# Third-party dependencies live here so every member resolves the exact same
+# versions. Keep this list identical to sister repositories when you can: the
+# fleet shares compilation cache entries across repos (RUST-035).
+[workspace.dependencies]
+
+# ── Lint floor ───────────────────────────────────────────────────────────────
+# Ban the blind-panic footguns before the first one is written. Every member
+# opts in with `[lints] workspace = true`.
+[workspace.lints.clippy]
+unwrap_used = "deny"
+unwrap_in_result = "deny"
+panic_in_result_fn = "deny"
+expect_used = "warn"
+await_holding_lock = "deny"
+await_holding_refcell_ref = "deny"
+cognitive_complexity = "warn"
+too_many_lines = "warn"
+
+# ── Canonical fleet dependency profile (forge-ci/ci.yml#585, RUST-035) ───────
+# `package."*"` matches every non-workspace dependency. Sister repos compiling
+# the same third-party crates with the same toolchain and these exact settings
+# share zccache keys, which is where cross-repo cache hits come from.
+# Workspace crates keep their own [profile.dev] / [profile.test] settings.
+[profile.dev.package."*"]
+debug = false
+opt-level = 0
+codegen-units = 256
+
+[profile.test.package."*"]
+debug = false
+opt-level = 0
+codegen-units = 256
+
+# ── Soldr lint manifest (RUST-034) ─────────────────────────────────────────
+# Authoritative target list. `soldr lint`, `soldr prepare --target all`, and
+# any ci.toml [platforms] table read this one list.
+[workspace.metadata.soldr]
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-pc-windows-msvc",
+    "aarch64-pc-windows-msvc",
+    "x86_64-apple-darwin",
+    "aarch64-apple-darwin",
+]
+
+# One lint engine, one command, locally and in CI:
+#   soldr lint rust --check
+# steps runs in this order; add "dylint" only after adding libraries under
+# `[workspace.metadata.dylint]`.
+[workspace.metadata.soldr.lint]
+steps = ["fmt", "clippy"]

@@ -1,0 +1,2 @@
+/target
+# soldr keeps its cache under ~/.soldr/ (or $SOLDR_CACHE_DIR), never in-tree.

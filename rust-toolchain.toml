@@ -1,0 +1,7 @@
+# Fleet-pinned Rust toolchain (forge-ci/ci.yml, RUST-035).
+# 1.98.1 is the fleet stable channel; keeping it identical to sister repos is
+# what makes cross-repository zccache entries hit. Dylint drivers stay on their
+# own nightly partition and never override this pin.
+[toolchain]
+channel = "1.98.1"
+components = ["rustfmt", "clippy"]
