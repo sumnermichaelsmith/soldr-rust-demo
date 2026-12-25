@@ -26,10 +26,21 @@ fn greets_the_world_without_arguments() {
 
 #[test]
 fn greets_each_name() {
-    assert_eq!(run(&["ada", "grace"]), "Hello, ada!\nHello, grace!");
+    assert_eq!(
+        run(&["ada", "grace"]),
+        "Hello, ada!\nHello, grace!\nBut who is ada?"
+    );
 }
 
 #[test]
 fn splits_comma_separated_names() {
-    assert_eq!(run(&["ada, grace"]), "Hello, ada!\nHello, grace!");
+    assert_eq!(
+        run(&["ada, grace"]),
+        "Hello, ada!\nHello, grace!\nBut who is ada?"
+    );
+}
+
+#[test]
+fn follows_up_with_the_first_name_alone() {
+    assert_eq!(run(&["ada"]), "Hello, ada!\nBut who is ada?");
 }

@@ -4,6 +4,7 @@
 //!     demo                 # Hello, world!
 //!     demo ada grace       # Hello, ada!
 //!                          # Hello, grace!
+//!                          # But who is ada?
 //!     demo "ada, grace"    # same, comma separated
 
 use std::process::ExitCode;

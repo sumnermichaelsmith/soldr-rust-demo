@@ -52,7 +52,7 @@ uv tool install --upgrade soldr
 # 2. Build and test through the front door
 soldr cargo build
 soldr cargo test --workspace
-soldr cargo run -p demo -- ada grace        # Hello, ada! / Hello, grace!
+soldr cargo run -p demo -- ada grace        # Hello, ada! / Hello, grace! / But who is ada?
 soldr cargo test --workspace          # tests, through the same front door
 soldr lint rust --check               # fmt + clippy, every declared target
 
@@ -64,6 +64,7 @@ soldr status
 $ soldr cargo run -p demo -- ada grace
 Hello, ada!
 Hello, grace!
+But who is ada?
 ```
 
 > **Why the front door matters:** the first compile starts `soldr-daemon` and pins the toolchain from `rust-toolchain.toml`. Every later compile — on any branch, any worktree, any sibling checkout — hits the same content-addressed cache. `cargo` alone has no shared cache at all.

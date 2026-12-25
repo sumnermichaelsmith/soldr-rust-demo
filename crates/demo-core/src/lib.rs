@@ -23,9 +23,17 @@ pub fn names(list: &str) -> Vec<String> {
         .collect()
 }
 
+/// The closing line the demo prints once at least one name was given.
+///
+/// Returns `None` for an empty list, so a caller that greeted the world adds
+/// nothing. Only the first name is repeated, however many were supplied.
+pub fn follow_up(people: &[String]) -> Option<String> {
+    people.first().map(|first| format!("But who is {first}?"))
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{greeting, names};
+    use super::{follow_up, greeting, names};
 
     #[test]
     fn greeting_names_the_caller() {
@@ -43,5 +51,18 @@ mod tests {
             names("ada, , grace"),
             vec![String::from("ada"), String::from("grace")]
         );
+    }
+
+    #[test]
+    fn follow_up_repeats_only_the_first_name() {
+        assert_eq!(
+            follow_up(&names("ada, grace")),
+            Some(String::from("But who is ada?")),
+        );
+    }
+
+    #[test]
+    fn follow_up_is_silent_without_names() {
+        assert_eq!(follow_up(&names("  ,  ")), None);
     }
 }
